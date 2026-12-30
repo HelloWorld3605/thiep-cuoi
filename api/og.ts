@@ -54,11 +54,10 @@ export async function GET(request: Request): Promise<Response> {
       ? `Trân trọng kính mời ${guest} tới dự ${ceremony} của ${couple} — ${dateFull}. Chạm để mở thiệp.`
       : `Trân trọng kính mời bạn tới dự ${ceremony} của ${couple} — ${dateFull}. Chạm để mở thiệp.`
 
-    const canonicalParams = new URLSearchParams()
-    if (isBrideSide) canonicalParams.set('nha', 'gai')
-    if (guest) canonicalParams.set('khach', guest)
-    const canonicalQuery = canonicalParams.toString()
-    const canonicalUrl = canonicalQuery ? `${origin}/?${canonicalQuery}` : `${origin}/`
+    const parts: string[] = []
+    if (isBrideSide) parts.push('nha=gai')
+    if (guest) parts.push(`khach=${encodeURIComponent(guest)}`)
+    const canonicalUrl = parts.length > 0 ? `${origin}/?${parts.join('&')}` : `${origin}/`
 
     const imageUrl = `${origin}${SHARE_IMAGE_PATH}`
     const imageAlt = `Thiệp mời cưới ${couple}`
@@ -89,7 +88,8 @@ export async function GET(request: Request): Promise<Response> {
       status: 200,
       headers: {
         'content-type': 'text/html; charset=utf-8',
-        'cache-control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400',
+        'cache-control': 'public, max-age=0, must-revalidate',
+        'cdn-cache-control': 'public, s-maxage=3600, stale-while-revalidate=86400',
       },
     })
   } catch (error) {
