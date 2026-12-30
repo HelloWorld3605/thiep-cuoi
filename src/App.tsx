@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 
+import { BackgroundMusic } from './components/BackgroundMusic'
 import { preloadLandedRingImage, preloadRobinModel } from './components/ring/robin-cache'
 import EnvelopeScreen from './screens/EnvelopeScreen'
 import InvitationScreen from './screens/InvitationScreen'
@@ -16,6 +17,10 @@ export default function App() {
     void preloadLandedRingImage().catch(() => {})
   }, [])
 
-  if (opened) return <InvitationScreen />
-  return <EnvelopeScreen onOpened={() => setOpened(true)} />
+  return (
+    <>
+      <BackgroundMusic />
+      {opened ? <InvitationScreen /> : <EnvelopeScreen onOpened={() => setOpened(true)} />}
+    </>
+  )
 }
