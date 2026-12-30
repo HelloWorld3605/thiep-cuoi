@@ -1,0 +1,91 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORT — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&text=%E5%9B%8D&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORT MUST NEVER BE DELETED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss';
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+@theme {
+  --color-night: #26020a;
+  --color-label: #42000f;
+  --color-wine: #6b0f24;
+  --color-ink: #4a1320;
+  --color-cream: #f7f1e8;
+  --color-rosegold: #ecb7a6;
+  --font-script: 'Great Vibes', cursive;
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-hy: 'Noto Serif SC', 'Songti SC', serif;
+  --ease-paper: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  background: var(--color-night);
+  /* No bar, so the sheet does not shift sideways when the envelope opens. */
+  scrollbar-width: none;
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The whole invitation is one long sheet of the embossed paper: corners only at
+   its two ends, and the middle repeats without a seam because the two
+   rows it is cut on match. */
+.paper {
+  background-color: var(--color-cream);
+  border-image: url('/images/theme/paper-bg.webp')
+    246 122 245 fill / 157px 78px stretch round;
+}
+
+@keyframes ringTwinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.35) rotate(0deg);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1) rotate(45deg);
+  }
+  70% {
+    opacity: 0.25;
+    transform: scale(0.6) rotate(72deg);
+  }
+}
+
+@keyframes dayGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 12px 3px rgba(236, 183, 166, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 20px 6px rgba(236, 183, 166, 0.85);
+  }
+}
+
+.ring-spark {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 248, 232, 0.9) 45%, rgba(255, 248, 232, 0) 75%);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  animation: ringTwinkle 2.8s ease-in-out infinite;
+}
+
+.animate-day-glow {
+  animation: dayGlow 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-spark,
+  .animate-day-glow {
+    animation: none !important;
+  }
+}
