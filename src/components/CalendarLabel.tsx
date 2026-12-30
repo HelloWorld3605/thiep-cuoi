@@ -35,6 +35,13 @@ export function CalendarLabel({
   return (
     <div data-ring-label className="relative mx-auto aspect-[1016/1547] w-[max(88%,312px)]">
       <img src={ASSETS.calendarLabel} alt="" className="absolute inset-0 h-full w-full" />
+      <span
+        data-ring-slot="calendar-perch"
+        data-ring-kind="perch"
+        data-face="left"
+        data-size="140"
+        className="pointer-events-none absolute right-[14%] top-[5%] z-20 h-0 w-0"
+      />
       <div className="absolute inset-x-[12%] inset-y-[9%] flex flex-col justify-center text-cream">
         <p className="text-[20px] leading-tight">{weekdayLabel}</p>
         <p className="whitespace-nowrap font-script text-[37px] leading-[1.35] text-rosegold">
@@ -45,7 +52,7 @@ export function CalendarLabel({
         <p className="mt-4 border-t border-rosegold/40 pt-3.5 text-[20px] font-semibold leading-tight">
           Tháng {month} · {year}
         </p>
-        <div className="mt-2 grid grid-cols-7 gap-y-0.5 text-[17px] tabular-nums">
+        <div className="mt-2 grid grid-cols-7 gap-y-1 text-[17px] tabular-nums">
           {['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((w) => (
             <span key={w} className="grid h-8 place-items-center text-[15px] text-rosegold">
               {w}

@@ -7,6 +7,7 @@ import { getWeddingConfig, type StoryChapterConfig } from '../shared/wedding/con
 import { Hero } from '../shared/wedding/Hero'
 import { AddToCalendar } from '../components/AddToCalendar'
 import { AlbumGallery } from '../components/AlbumGallery'
+import { AutoScrollToggle } from '../components/AutoScrollToggle'
 import { CalendarLabel } from '../components/CalendarLabel'
 import { Countdown } from '../components/Countdown'
 import { GiftBox } from '../components/GiftBox'
@@ -59,34 +60,30 @@ export default function InvitationScreen({
 
           {/* Our story */}
           <section className="px-8 pb-6 pt-4">
-            <Reveal className="flex items-center justify-between gap-2">
+            <Reveal className="relative flex items-center justify-between gap-2">
               <h2 className={HEADING}>Our story</h2>
-              <span
-                data-ring-slot="story-intro"
-                data-rot="-22"
-                data-size="76"
-                className="pointer-events-none relative mr-2 block h-14 w-14 shrink-0"
-              />
             </Reveal>
 
             <StoryChapter
               chapter={cfg.story[0]}
+              perchSlot={{ id: 'story-ch1', side: 'right', size: 140 }}
               onOpenImage={() => setLightbox({ items: storyLightboxItems, index: 0 })}
             />
 
-            <Thread heart slotName="story-1" rot={28} size={64} />
+            <Thread heart />
 
             <StoryChapter
               chapter={cfg.story[1]}
               right
+              perchSlot={{ id: 'story-ch2', side: 'left', size: 140 }}
               onOpenImage={() => setLightbox({ items: storyLightboxItems, index: 1 })}
             />
 
-            <Thread back slotName="story-2" rot={-28} size={64} />
+            <Thread back />
 
             <StoryChapter
               chapter={cfg.story[2]}
-              proposalSlot
+              perchSlot={{ id: 'story-ch3', side: 'right', size: 140 }}
               onOpenImage={() => setLightbox({ items: storyLightboxItems, index: 2 })}
             />
           </section>
@@ -112,15 +109,17 @@ export default function InvitationScreen({
 
           {/* Ceremony */}
           <section className="px-6 pb-6 pt-4 text-center">
-            <SectionDivider className="mb-3" />
-            <Reveal className="relative flex items-center justify-center">
-              <h2 className={HEADING}>Thông tin lễ cưới</h2>
+            <SectionDivider wide className="mb-3">
               <span
                 data-ring-slot="ceremony"
-                data-rot="22"
-                data-size="60"
-                className="pointer-events-none absolute -top-2 right-1 block h-10 w-10"
+                data-anchor="foot"
+                data-face="left"
+                data-size="138"
+                className="pointer-events-none absolute right-[6px] top-1/2 block h-0 w-0"
               />
+            </SectionDivider>
+            <Reveal className="relative flex items-center justify-center">
+              <h2 className={HEADING}>Thông tin lễ cưới</h2>
             </Reveal>
 
             <Reveal className="mt-5 grid grid-cols-2 divide-x divide-wine/30">
@@ -168,15 +167,17 @@ export default function InvitationScreen({
 
           {/* Album */}
           <section className="px-4 pb-6 pt-4 text-center">
-            <SectionDivider className="mb-3" />
-            <Reveal className="relative mb-5 flex items-center justify-center">
-              <h2 className={HEADING}>Album ảnh</h2>
+            <SectionDivider wide className="mb-3">
               <span
                 data-ring-slot="album"
-                data-rot="-24"
-                data-size="62"
-                className="pointer-events-none absolute -top-1 left-6 block h-10 w-10"
+                data-anchor="foot"
+                data-face="right"
+                data-size="138"
+                className="pointer-events-none absolute left-[6px] top-1/2 block h-0 w-0"
               />
+            </SectionDivider>
+            <Reveal className="relative mb-5 flex items-center justify-center">
+              <h2 className={HEADING}>Album ảnh</h2>
             </Reveal>
             <Reveal>
               <AlbumGallery
@@ -282,6 +283,8 @@ export default function InvitationScreen({
           <RingJourney containerRef={paperRef} onLanded={setRingLanded} />
         </div>
 
+        <AutoScrollToggle paused={rsvpOpen || lightbox !== null} />
+
         <RsvpDialog
           open={rsvpOpen}
           sheetUrl={cfg.sheetUrl}
@@ -313,45 +316,39 @@ const BUTTON_OUTLINE =
 function StoryChapter({
   chapter,
   right,
-  proposalSlot,
+  perchSlot,
   onOpenImage,
 }: {
   chapter: StoryChapterConfig
   right?: boolean
-  proposalSlot?: boolean
+  perchSlot?: { id: string; side: 'left' | 'right'; size?: number }
   onOpenImage: () => void
 }) {
   return (
     <Reveal className={`mt-4 ${right ? 'text-right' : ''}`}>
       <article>
-        {proposalSlot ? (
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <h3 className="text-[26px] font-semibold leading-tight text-wine">
-                {chapter.eyebrow}
-              </h3>
-              <p className="mt-0.5 text-[19px] italic text-wine">{chapter.title}</p>
-            </div>
-            <span
-              data-ring-slot="story-proposal"
-              data-rot="-16"
-              data-size="90"
-              className="pointer-events-none mr-1 block h-20 w-20 shrink-0"
-            />
-          </div>
-        ) : (
-          <div className={`max-w-[290px] ${right ? 'ml-auto' : ''}`}>
-            <h3 className="text-[26px] font-semibold leading-tight text-wine">
-              {chapter.eyebrow}
-            </h3>
-            <p className="mt-0.5 text-[19px] italic text-wine">{chapter.title}</p>
-          </div>
-        )}
-        <p className={`mt-2 max-w-[300px] text-pretty ${right ? 'ml-auto' : ''}`}>
+        <div className={`max-w-[290px] ${right ? 'ml-auto' : ''}`}>
+          <h3 className="text-[26px] font-semibold leading-tight text-wine">
+            {chapter.eyebrow}
+          </h3>
+          <p className="mt-0.5 text-[19px] italic text-wine">{chapter.title}</p>
+        </div>
+        <p className={`mt-2 max-w-[252px] text-pretty ${right ? 'ml-auto' : ''}`}>
           {chapter.text}
         </p>
 
-        <figure className={`mt-3 w-[74%] ${right ? 'ml-auto mr-1' : 'ml-1'}`}>
+        <figure className={`relative mt-3.5 w-[82%] ${right ? 'ml-auto mr-1' : 'ml-1'}`}>
+          {perchSlot && (
+            <span
+              data-ring-slot={perchSlot.id}
+              data-anchor="foot"
+              data-face={perchSlot.side === 'right' ? 'left' : 'right'}
+              data-size={perchSlot.size ?? 140}
+              className={`pointer-events-none absolute top-[2px] z-20 block h-0 w-0 ${
+                perchSlot.side === 'right' ? 'right-[6%]' : 'left-[6%]'
+              }`}
+            />
+          )}
           <button
             type="button"
             onClick={onOpenImage}
@@ -374,18 +371,18 @@ function StoryChapter({
   )
 }
 
-/** Đường cong nối các chương câu chuyện, kèm điểm nhẫn bay nhỏ ở khoảng mở. */
+/** Đường cong nối các chương câu chuyện, kèm điểm chim đậu ở khoảng mở. */
 function Thread({
   back,
   heart,
   slotName,
-  rot,
+  face,
   size,
 }: {
   back?: boolean
   heart?: boolean
   slotName?: string
-  rot?: number
+  face?: 'left' | 'right'
   size?: number
 }) {
   return (
@@ -408,10 +405,10 @@ function Thread({
       {slotName && (
         <span
           data-ring-slot={slotName}
-          data-rot={rot ?? 0}
-          data-size={size ?? 64}
-          className={`pointer-events-none absolute top-1/2 block h-0 w-0 -translate-y-1/2 ${
-            back ? 'right-[20%]' : 'left-[22%]'
+          data-face={face ?? (back ? 'left' : 'right')}
+          data-size={size ?? 162}
+          className={`pointer-events-none absolute top-[28%] block h-0 w-0 -translate-y-1/2 ${
+            back ? 'right-[48px]' : 'left-[48px]'
           }`}
         />
       )}

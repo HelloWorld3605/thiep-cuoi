@@ -22,6 +22,13 @@ export function Hero({
         className="relative mx-auto mt-1 aspect-[1046/1504] min-w-[260px]"
         style={{ width: 'min(100%, calc((100svh - 112px) * 1046 / 1504))' }}
       >
+        <span
+          data-ring-slot="hero-greet"
+          data-ring-kind="hero"
+          data-face="right"
+          data-size="150"
+          className="pointer-events-none absolute left-[18%] top-[16%] z-20 h-0 w-0"
+        />
         {/* Đúng khung rèm mở; mép ảnh ẩn phía sau cột, xà ngang và hoa hồng. */}
         <div className="absolute left-[22.94%] top-[7.85%] h-[59.64%] w-[58.32%] overflow-hidden bg-[#35130f]">
           <img
