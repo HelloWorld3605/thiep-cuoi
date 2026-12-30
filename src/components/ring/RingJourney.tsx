@@ -430,7 +430,7 @@ export function RingJourney({
         enterPending = false
       }
 
-      // Kích hoạt 3 nhịp đặt nhẫn khi tới lịch tháng 1/2027 (approach -> place -> hop -> perched)
+      // Kích hoạt 3 nhịp đặt nhẫn đúng 1 lần khi tới lịch tháng 1/2027 (approach -> place -> hop -> perched) và khóa cố định kể cả khi cuộn ngược lên
       if (phase === 'follow' && daySlot && smoothScroll >= dayT) {
         phase = 'approach'
         phaseStart = now
@@ -440,16 +440,6 @@ export function RingJourney({
           y: birdPosInited ? prevBirdY : daySlot.y - 60,
           size: 158,
         }
-      } else if (phase !== 'follow' && phase !== 'enter' && daySlot && smoothScroll < dayT - 55) {
-        phase = 'follow'
-        ringReleased = false
-        if (landTimer !== null) {
-          window.clearTimeout(landTimer)
-          landTimer = null
-        }
-        if (beakRingPivot) beakRingPivot.visible = true
-        landedBox.style.opacity = '0'
-        onLandedRef.current(false)
       }
 
       if (ringReleased) {
