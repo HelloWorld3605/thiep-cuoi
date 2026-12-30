@@ -10,7 +10,6 @@ import { AlbumGallery } from '../components/AlbumGallery'
 import { CalendarLabel } from '../components/CalendarLabel'
 import { Countdown } from '../components/Countdown'
 import { GiftBox } from '../components/GiftBox'
-import { GuestBook } from '../components/GuestBook'
 import { Lightbox, type LightboxItem } from '../components/Lightbox'
 import { Drift, Reveal } from '../components/Reveal'
 import { RsvpDialog } from '../components/RsvpDialog'
@@ -246,17 +245,6 @@ export default function InvitationScreen({
               <a href={directions} target="_blank" rel="noreferrer" className={BUTTON}>
                 Chỉ đường
               </a>
-            </Reveal>
-          </section>
-
-          {/* Guest book */}
-          <section className="px-8 pb-5 pt-4">
-            <SectionDivider className="mb-3" />
-            <Reveal>
-              <h2 className={HEADING}>Sổ lưu bút</h2>
-            </Reveal>
-            <Reveal>
-              <GuestBook buttonClass={BUTTON} sheetUrl={cfg.sheetUrl} />
             </Reveal>
           </section>
 
